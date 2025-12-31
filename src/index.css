@@ -1,5 +1,41 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Densa';
+  src: url('/fonts/Fontspring-DEMO-densa_black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* Usar la fuente black con la clase font-black */
+.font-black {
+  font-family: 'Densa', sans-serif;
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: 'Densa';
+  src: url('/fonts/Fontspring-DEMO-densa_regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+body, .font-normal {
+  font-family: 'Densa', sans-serif;
+}
+
+/* Declare local installed font (Fontspring DEMO). If the installed name differs,
+   replace the local() entries with the exact font name from Windows Fonts. */
+/* Prefer local installed font, fallback to bundled file in public/fonts */
+/* Use the exact installed font family name to avoid mismatches */
+@font-face {
+  font-family: 'FSP DEMO - Densa Black';
+  src: local('FSP DEMO - Densa Black'), local('Densa Black'), url('/fonts/Fontspring-DEMO-densa_black.otf') format('opentype');
+  font-weight: 400 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -16,12 +52,20 @@
   ::file-selector-button {
     border-color: var(--color-gray-200, currentColor);
   }
+
+  /* Apply Densa as the base font inside Tailwind's base layer to ensure priority */
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'FSP DEMO - Densa Black', ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+      Roboto, "Helvetica Neue", Arial, "Noto Sans", "Helvetica", sans-serif;
+  }
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
+/* Optional utility class to apply the Densa font where needed */
+.font-densa {
+  font-family: 'FSP DEMO - Densa Black', sans-serif !important;
 }
